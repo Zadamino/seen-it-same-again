@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795939083523,
+      "tag": "0000_mcphub_marketplace",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795939324063,
+      "tag": "0001_mcphub_submission_and_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795939474915,
+      "tag": "0002_mcphub_validation_counts",
+      "breakpoints": true
+    }
+  ]
+}

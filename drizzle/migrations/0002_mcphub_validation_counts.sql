@@ -1,0 +1,6 @@
+ALTER TABLE public.servers ADD CONSTRAINT server_github_https CHECK(github_url ~ '^https://github\.com/[^/]+/[^/]+'), ADD CONSTRAINT server_docs_https CHECK(documentation_url IS NULL OR documentation_url ~ '^https://'), ADD CONSTRAINT server_logo_https CHECK(logo_url IS NULL OR logo_url ~ '^https://'), ADD CONSTRAINT server_description_limit CHECK(length(description)<=5000);
+ALTER TABLE public.profiles ADD CONSTRAINT profile_username_length CHECK(length(username) BETWEEN 0 AND 50),ADD CONSTRAINT profile_bio_length CHECK(length(bio)<=1000);
+DROP POLICY avatars_read ON storage.objects;
+CREATE POLICY avatars_owner_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='avatars' AND (storage.foldername(name))[1]=auth.uid()::text);
+CREATE FUNCTION public.marketplace_counts() RETURNS TABLE(server_id uuid,favorites_count bigint,views_count bigint) LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT s.id,(SELECT count(*) FROM public.favorites f WHERE f.server_id=s.id),(SELECT count(*) FROM public.server_views v WHERE v.server_id=s.id) FROM public.servers s WHERE s.status='approved' $$;
+GRANT EXECUTE ON FUNCTION public.marketplace_counts() TO anon,authenticated;
