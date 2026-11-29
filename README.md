@@ -1,29 +1,20 @@
-# Welcome to your Lovable project
+# MCPHub
+Discover. Connect. Control. An open-source MCP marketplace built with TanStack Start, React, TypeScript, Tailwind CSS, Lovable Cloud and Lucide icons.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
+## Setup
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run test
 ```
 
-## Built with
+## Environment variables
+- `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`: public browser connection values.
+- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`: public server connection values supplied by the platform.
+Never place service-role keys or private credentials in frontend code.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Database
+Migrations live in `drizzle/migrations/`, with row-level security for every table. Demo entries are labeled unverified. Grant administrator access only by adding an `admin` row to `user_roles` from the backend.
+
+## MCP execution boundary
+See `src/lib/mcp-integration/README.md`. The web app never executes submitted servers.

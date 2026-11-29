@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## MCPHub rules
+- Store roles only in `user_roles` and check them with `has_role`; profile fields cannot grant privileges.
+- Keep marketplace pages metadata-only; never execute submitted commands, repositories or remote MCP endpoints from the web app.
+- Public pages read approved data through server functions; private dashboard data uses authenticated server functions.
+- Keep profile photos in the private avatars bucket under each user's folder because workspace policy blocks public buckets.
+- Treat publisher declarations, automated checks and human reviews as separate evidence; unknown availability remains unknown.
